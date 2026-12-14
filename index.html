@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini Inventory Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header class="page-header">
+      <div><p class="eyebrow">Inventory management</p><h1>Mini Inventory Tracker</h1><p class="muted">Manage items and track stock levels.</p></div>
+      <button id="add" type="button">+ Add item</button>
+    </header>
+    <p class="demo">Assessment demo · Shared sample data · No login required</p>
+    <p id="notice" role="status" aria-live="polite" hidden></p>
+    <section id="editor" class="panel" hidden aria-labelledby="editor-title">
+      <h2 id="editor-title">Add item</h2>
+      <form id="item-form">
+        <div class="fields">
+          <label>Item name <input id="name" name="name" required></label>
+          <label>Category <input id="category" name="category" required></label>
+          <label>Quantity <input id="quantity" name="quantity" type="number" min="0" max="2147483647" step="1" required value="0"></label>
+          <label>Status <select id="status" name="status" required><option value="">Choose status</option><option>In Stock</option><option>Low Stock</option><option>Out of Stock</option></select></label>
+        </div>
+        <p class="muted hint">Stock status is selected manually.</p>
+        <p id="form-error" class="error" role="alert" hidden></p>
+        <div class="actions"><button id="save" type="submit">Save item</button><button id="cancel" type="button" class="secondary">Cancel</button></div>
+      </form>
+    </section>
+    <section class="panel" aria-labelledby="list-title">
+      <div class="list-header"><h2 id="list-title">Inventory items</h2><button id="refresh" class="secondary" type="button">Refresh</button></div>
+      <div class="filters">
+        <label>Search by name <input id="search" type="search" placeholder="e.g. Laptop"></label>
+        <label>Filter by status <select id="filter"><option value="">All statuses</option><option>In Stock</option><option>Low Stock</option><option>Out of Stock</option></select></label>
+      </div>
+      <p id="count" class="muted" aria-live="polite">Loading inventory…</p>
+      <div class="table-wrap" tabindex="0" aria-label="Inventory table, scroll horizontally if needed">
+        <table><thead><tr><th scope="col">Name</th><th scope="col">Category</th><th scope="col">Quantity</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead><tbody id="rows"></tbody></table>
+      </div>
+    </section>
+    <footer>Mini Inventory Tracker · Software Programmer assessment</footer>
+  </main>
+  <noscript>JavaScript is required to use this application.</noscript>
+</body>
+</html>
